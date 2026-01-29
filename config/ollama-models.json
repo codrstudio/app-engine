@@ -1,0 +1,35 @@
+{
+  "$schema": "./ollama-models.schema.json",
+  "description": "Lista curada de modelos Ollama para o projeto",
+  "version": "1.0.0",
+  "models": [
+    {
+      "name": "llama3.2:3b",
+      "params": "3B",
+      "description": "Fast classification and simple tasks",
+      "capabilities": ["classify", "extract"],
+      "priority": 10
+    },
+    {
+      "name": "llama3.1:8b",
+      "params": "8B",
+      "description": "Balanced - fallback for most tasks",
+      "capabilities": ["classify", "generate", "extract", "decide"],
+      "priority": 20
+    },
+    {
+      "name": "qwen2.5:7b",
+      "params": "7B",
+      "description": "Great for structured JSON output",
+      "capabilities": ["extract", "plan"],
+      "priority": 15
+    }
+  ],
+  "recommended": {
+    "classify": "llama3.2:3b",
+    "generate": "llama3.1:8b",
+    "extract": "qwen2.5:7b",
+    "plan": "qwen2.5:7b",
+    "decide": "llama3.1:8b"
+  }
+}
