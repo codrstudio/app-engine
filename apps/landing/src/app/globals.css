@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Light theme - from brand.json */
+  --background: #FAF7ED;
+  --foreground: #282828;
+  --card: #FFFFFF;
+  --card-foreground: #282828;
+  --popover: #FFFFFF;
+  --popover-foreground: #282828;
+  --primary: #836BAE;
+  --primary-foreground: #FFFFFF;
+  --secondary: #FFFFFF;
+  --secondary-foreground: #282828;
+  --muted: #F1EEE4;
+  --muted-foreground: rgba(59, 45, 82, 0.8);
+  --accent: #F2CE45;
+  --accent-foreground: #282828;
+  --destructive: #C45B5B;
+  --destructive-foreground: #FFFFFF;
+  --border: #E5E2D9;
+  --input: #E5E2D9;
+  --ring: #836BAE;
+}
+
+.dark {
+  --background: #2A2135;
+  --foreground: #F5F2E8;
+  --card: #3B2D52;
+  --card-foreground: #F5F2E8;
+  --popover: #3B2D52;
+  --popover-foreground: #F5F2E8;
+  --primary: #836BAE;
+  --primary-foreground: #F5F2E8;
+  --secondary: #3B2D52;
+  --secondary-foreground: #F5F2E8;
+  --muted: #352A45;
+  --muted-foreground: rgba(245, 242, 232, 0.8);
+  --accent: #F2CE45;
+  --accent-foreground: #2A2135;
+  --destructive: #E07A7A;
+  --destructive-foreground: #F5F2E8;
+  --border: #4A3D5F;
+  --input: #4A3D5F;
+  --ring: #836BAE;
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
