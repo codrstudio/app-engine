@@ -1,0 +1,40 @@
+# ==============================================================================
+# platform
+# ==============================================================================
+# Exportação de portas do ecossistema somente para modo desenvolvimento
+# ==============================================================================
+
+name: platform-platform-${ENVIRONMENT}
+
+services:
+  platform-postgres:
+    ports:
+      - "${EXPORT_POSTGRES_PORT}:5432"
+
+  platform-evolution:
+    ports:
+      - "${EXPORT_EVOLUTION_PORT}:8080"
+
+  platform-redis:
+    ports:    
+      - "${EXPORT_REDIS_PORT}:6379"
+
+  platform-n8n:
+    ports:
+      - "${EXPORT_N8N_PORT}:5678"
+
+  platform-postgres-analytics:
+    ports:
+      - "${EXPORT_POSTGRES_ANALYTICS_PORT}:5432"
+
+  platform-mongo:
+    ports:
+      - "${EXPORT_MONGO_PORT}:27017"
+
+  platform-meilisearch:
+    ports:
+      - "${EXPORT_MEILISEARCH_PORT}:7700"
+
+  platform-ollama:
+    ports:
+      - "${EXPORT_OLLAMA_PORT}:11434"

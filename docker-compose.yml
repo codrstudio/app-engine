@@ -1,0 +1,92 @@
+# ==============================================================================
+# platform
+# ==============================================================================
+# Stack: Redis, PostgreSQL, Evolution, n8n, Portal
+#
+# Uso:
+#   docker compose up -d
+#   docker compose logs -f
+# ==============================================================================
+
+name: platform-${ENVIRONMENT}
+
+include:
+  - docker-compose.platform.yml
+
+services:
+
+  # ============================================================================
+  # BACKBONE - Agente IA LangGraph
+  # ============================================================================
+  platform-backbone:
+    build:
+      context: .
+      dockerfile: backbone/Dockerfile
+    image: platform-backbone:latest
+    restart: unless-stopped
+    depends_on:
+      platform-postgres-init:
+        condition: service_completed_successfully
+      platform-redis:
+        condition: service_healthy
+    env_file:
+      - .env
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=codr-net
+      - traefik.http.routers.platform-events.rule=Host(`${PUBLIC_DOMAIN}`) && PathPrefix(`/events`)
+      - traefik.http.routers.platform-events.entrypoints=websecure
+      - traefik.http.routers.platform-events.tls.certresolver=letsencrypt
+      - traefik.http.services.platform-events.loadbalancer.server.port=9090
+    networks:
+      internal:
+        aliases:
+          - backbone.internal
+      codr-net:
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:9090/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # ============================================================================
+  # PORTAL - Next.js PWA
+  # ============================================================================
+  platform-portal:
+    build:
+      context: .
+      dockerfile: portal/Dockerfile
+    image: platform-portal:latest
+    restart: unless-stopped
+    depends_on:
+      platform-postgres-init:
+        condition: service_completed_successfully
+    ports:
+      - "${APP_PORT}:${APP_PORT}"
+    env_file:
+      - .env
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=codr-net
+      - traefik.http.routers.platform-portal.rule=Host(`${PUBLIC_DOMAIN}`)
+      - traefik.http.routers.platform-portal.entrypoints=websecure
+      - traefik.http.routers.platform-portal.tls.certresolver=letsencrypt
+      - traefik.http.services.platform-portal.loadbalancer.server.port=9000
+    networks:
+      internal:
+        aliases:
+          - portal.internal
+      codr-net:
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:9000/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+networks:
+  internal:
+    driver: bridge
+  codr-net:
+    external: true
